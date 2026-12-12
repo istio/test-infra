@@ -20,6 +20,7 @@ postsubmits:
         env:
         - name: ARCH_SUFFIX
           value: arm64
+        - name: BAZEL_BUILD_RBE_CACHE
         - name: BAZEL_BUILD_RBE_INSTANCE
         - name: BUILD_ENVOY_BINARY_ONLY
           value: "1"
@@ -85,6 +86,7 @@ postsubmits:
         - entrypoint
         - ./prow/proxy-postsubmit.sh
         env:
+        - name: BAZEL_BUILD_RBE_CACHE
         - name: BAZEL_BUILD_RBE_INSTANCE
         - name: BUILD_WITH_CONTAINER
           value: "0"
