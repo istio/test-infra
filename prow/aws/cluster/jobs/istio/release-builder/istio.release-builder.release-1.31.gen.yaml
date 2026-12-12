@@ -111,9 +111,6 @@ postsubmits:
         securityContext:
           privileged: true
         volumeMounts:
-        - mountPath: /home/prow/go/pkg
-          name: build-cache
-          subPath: gomod
         - mountPath: /var/lib/docker
           name: docker-root
       nodeSelector:
@@ -127,10 +124,6 @@ postsubmits:
         operator: Equal
         value: trusted
       volumes:
-      - hostPath:
-          path: /var/tmp/prow/cache
-          type: DirectoryOrCreate
-        name: build-cache
       - emptyDir: {}
         name: docker-root
   - annotations:
@@ -317,9 +310,6 @@ postsubmits:
         securityContext:
           privileged: true
         volumeMounts:
-        - mountPath: /home/prow/go/pkg
-          name: build-cache
-          subPath: gomod
         - mountPath: /var/lib/docker
           name: docker-root
       nodeSelector:
@@ -333,10 +323,6 @@ postsubmits:
         operator: Equal
         value: trusted
       volumes:
-      - hostPath:
-          path: /var/tmp/prow/cache
-          type: DirectoryOrCreate
-        name: build-cache
       - emptyDir: {}
         name: docker-root
   - annotations:
