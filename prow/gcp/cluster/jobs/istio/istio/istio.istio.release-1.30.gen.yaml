@@ -268,12 +268,6 @@ postsubmits:
         securityContext:
           privileged: true
         volumeMounts:
-        - mountPath: /home/prow/go/pkg
-          name: build-cache
-          subPath: gomod
-        - mountPath: /gocache
-          name: build-cache
-          subPath: gocache
         - mountPath: /var/lib/docker
           name: docker-root
       nodeSelector:
@@ -281,10 +275,6 @@ postsubmits:
         testing: test-pool
       serviceAccountName: prowjob-release
       volumes:
-      - hostPath:
-          path: /var/tmp/prow/cache
-          type: DirectoryOrCreate
-        name: build-cache
       - emptyDir: {}
         name: docker-root
   - annotations:
@@ -2851,12 +2841,6 @@ postsubmits:
         securityContext:
           privileged: true
         volumeMounts:
-        - mountPath: /home/prow/go/pkg
-          name: build-cache
-          subPath: gomod
-        - mountPath: /gocache
-          name: build-cache
-          subPath: gocache
         - mountPath: /var/lib/docker
           name: docker-root
       nodeSelector:
@@ -2864,10 +2848,6 @@ postsubmits:
         testing: test-pool
       serviceAccountName: prowjob-testing-write
       volumes:
-      - hostPath:
-          path: /var/tmp/prow/cache
-          type: DirectoryOrCreate
-        name: build-cache
       - emptyDir: {}
         name: docker-root
   - annotations:
