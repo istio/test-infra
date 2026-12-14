@@ -74,21 +74,6 @@ postsubmits:
     name: release-arm64_ztunnel_release-1.30_postsubmit
     path_alias: istio.io/ztunnel
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - preference:
-              matchExpressions:
-              - key: cloud.google.com/machine-family
-                operator: In
-                values:
-                - c3
-                - c3d
-                - n4
-                - c4d
-                - c4a
-                - c4
-            weight: 1
       automountServiceAccountToken: false
       containers:
       - command:
@@ -110,13 +95,6 @@ postsubmits:
             memory: 3Gi
         securityContext:
           privileged: true
-        volumeMounts:
-        - mountPath: /home/prow/go/pkg
-          name: build-cache
-          subPath: gomod
-        - mountPath: /home/.cargo
-          name: build-cache
-          subPath: cargo
       nodeSelector:
         kubernetes.io/arch: arm64
         testing: test-pool
@@ -126,11 +104,6 @@ postsubmits:
         key: kubernetes.io/arch
         operator: Equal
         value: arm64
-      volumes:
-      - hostPath:
-          path: /var/tmp/prow/cache
-          type: DirectoryOrCreate
-        name: build-cache
   - annotations:
       testgrid-alert-email: istio-oncall@googlegroups.com
       testgrid-dashboards: istio_release-1.30_ztunnel_postsubmit
@@ -141,21 +114,6 @@ postsubmits:
     name: release_ztunnel_release-1.30_postsubmit
     path_alias: istio.io/ztunnel
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - preference:
-              matchExpressions:
-              - key: cloud.google.com/machine-family
-                operator: In
-                values:
-                - c3
-                - c3d
-                - n4
-                - c4d
-                - c4a
-                - c4
-            weight: 1
       automountServiceAccountToken: false
       containers:
       - command:
@@ -177,22 +135,10 @@ postsubmits:
             memory: 3Gi
         securityContext:
           privileged: true
-        volumeMounts:
-        - mountPath: /home/prow/go/pkg
-          name: build-cache
-          subPath: gomod
-        - mountPath: /home/.cargo
-          name: build-cache
-          subPath: cargo
       nodeSelector:
         kubernetes.io/arch: amd64
         testing: test-pool
       serviceAccountName: prowjob-testing-write
-      volumes:
-      - hostPath:
-          path: /var/tmp/prow/cache
-          type: DirectoryOrCreate
-        name: build-cache
   - annotations:
       testgrid-alert-email: istio-oncall@googlegroups.com
       testgrid-dashboards: istio_release-1.30_ztunnel_postsubmit

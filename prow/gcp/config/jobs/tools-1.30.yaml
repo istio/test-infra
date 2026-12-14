@@ -888,10 +888,10 @@ jobs:
       - name: OTEL_EXPORTER_OTLP_INSECURE
         value: "true"
   requirements:
-  - cache
-  - cache
   - docker
   - github-istio-testing
+  excluded_requirements:
+  - cache
   resources: build
   resources_presets:
     build:
@@ -1076,9 +1076,9 @@ jobs:
       - name: OTEL_EXPORTER_OTLP_INSECURE
         value: "true"
   requirements:
-  - cache
-  - cache
   - docker
+  excluded_requirements:
+  - cache
   resources: build
   resources_presets:
     build:

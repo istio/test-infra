@@ -1527,12 +1527,12 @@ jobs:
       - name: OTEL_EXPORTER_OTLP_INSECURE
         value: "true"
   requirements:
-  - cache
-  - cache
   - docker
   - cf-r2-istio-prerelease-auth
   - prerelease-ghcr
   - trusted
+  excluded_requirements:
+  - cache
   resources: dedicated
   resources_presets:
     build:
@@ -1756,13 +1756,13 @@ jobs:
       - name: OTEL_EXPORTER_OTLP_INSECURE
         value: "true"
   requirements:
-  - cache
-  - cache
   - release
   - docker
   - cf-r2-istio-prerelease-auth
   - cf-r2-istio-release-auth
   - trusted
+  excluded_requirements:
+  - cache
   resources: dedicated
   resources_presets:
     build:

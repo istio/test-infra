@@ -552,10 +552,10 @@ jobs:
       - name: OTEL_EXPORTER_OTLP_INSECURE
         value: "true"
   requirements:
-  - cache
+  - docker
+  excluded_requirements:
   - cache
   - gocache
-  - docker
   resources: dedicated
   resources_presets:
     dedicated:
@@ -10339,11 +10339,11 @@ jobs:
       - name: OTEL_EXPORTER_OTLP_INSECURE
         value: "true"
   requirements:
-  - cache
-  - cache
-  - gocache
   - build-base
   - docker
+  excluded_requirements:
+  - cache
+  - gocache
   resources_presets:
     dedicated:
       limits:

@@ -910,6 +910,8 @@ jobs:
     value: "0"
   - name: BUILD_WITH_CONTAINER
     value: "0"
+  - name: BAZEL_BUILD_RBE_CACHE
+    value: ""
   image: gcr.io/istio-testing/build-tools-proxy:release-1.30-eb39224ee48cc78838959ec5de9c75d007973435
   name: release
   node_selector:
@@ -1062,9 +1064,9 @@ jobs:
       - name: OTEL_EXPORTER_OTLP_INSECURE
         value: "true"
   requirements:
-  - cache
-  - cache
   - docker
+  excluded_requirements:
+  - cache
   resources_presets:
     arm:
       requests:
@@ -1093,6 +1095,8 @@ jobs:
     value: "0"
   - name: ARCH_SUFFIX
     value: $(params.arch)
+  - name: BAZEL_BUILD_RBE_CACHE
+    value: ""
   - name: BUILD_ENVOY_BINARY_ONLY
     value: "1"
   image: gcr.io/istio-testing/build-tools-proxy:release-1.30-eb39224ee48cc78838959ec5de9c75d007973435
@@ -1247,9 +1251,9 @@ jobs:
       - name: OTEL_EXPORTER_OTLP_INSECURE
         value: "true"
   requirements:
-  - cache
-  - cache
   - docker
+  excluded_requirements:
+  - cache
   resources: arm
   resources_presets:
     arm:

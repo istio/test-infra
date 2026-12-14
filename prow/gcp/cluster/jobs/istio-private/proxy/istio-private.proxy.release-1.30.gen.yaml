@@ -20,6 +20,7 @@ postsubmits:
         env:
         - name: ARCH_SUFFIX
           value: arm64
+        - name: BAZEL_BUILD_RBE_CACHE
         - name: BAZEL_BUILD_RBE_INSTANCE
         - name: BUILD_ENVOY_BINARY_ONLY
           value: "1"
@@ -36,9 +37,6 @@ postsubmits:
         securityContext:
           privileged: true
         volumeMounts:
-        - mountPath: /home/prow/go/pkg
-          name: build-cache
-          subPath: gomod
         - mountPath: /var/lib/docker
           name: docker-root
         - mountPath: /home/.netrc
@@ -55,10 +53,6 @@ postsubmits:
         operator: Equal
         value: arm64
       volumes:
-      - hostPath:
-          path: /var/tmp/prow/cache
-          type: DirectoryOrCreate
-        name: build-cache
       - emptyDir: {}
         name: docker-root
       - name: netrc
@@ -85,6 +79,7 @@ postsubmits:
         - entrypoint
         - ./prow/proxy-postsubmit.sh
         env:
+        - name: BAZEL_BUILD_RBE_CACHE
         - name: BAZEL_BUILD_RBE_INSTANCE
         - name: BUILD_WITH_CONTAINER
           value: "0"
@@ -104,9 +99,6 @@ postsubmits:
         securityContext:
           privileged: true
         volumeMounts:
-        - mountPath: /home/prow/go/pkg
-          name: build-cache
-          subPath: gomod
         - mountPath: /var/lib/docker
           name: docker-root
         - mountPath: /home/.netrc
@@ -118,10 +110,6 @@ postsubmits:
         testing: build-pool
       serviceAccountName: prowjob-private
       volumes:
-      - hostPath:
-          path: /var/tmp/prow/cache
-          type: DirectoryOrCreate
-        name: build-cache
       - emptyDir: {}
         name: docker-root
       - name: netrc

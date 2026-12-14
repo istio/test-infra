@@ -2751,12 +2751,12 @@ jobs:
           operator: Equal
           value: trusted
   requirements:
-  - cache
-  - cache
   - docker
   - cf-r2-istio-prerelease-auth
   - testing-pusher
   - trusted
+  excluded_requirements:
+  - cache
   resources: dedicated
   resources_presets:
     build:
@@ -3154,13 +3154,13 @@ jobs:
           operator: Equal
           value: trusted
   requirements:
-  - cache
-  - cache
   - release
   - docker
   - cf-r2-istio-prerelease-auth
   - cf-r2-istio-release-auth
   - trusted
+  excluded_requirements:
+  - cache
   resources: dedicated
   resources_presets:
     build:
