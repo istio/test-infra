@@ -22,8 +22,13 @@ module "vpc" {
   public_subnets  = [for i in range(length(local.azs)) : cidrsubnet(each.value.cidr, 4, i + 8)]
 
   # a single NAT gateway keeps cost down. Revisit for HA later.
-  enable_nat_gateway   = true
-  single_nat_gateway   = true
+  enable_nat_gateway = true
+  single_nat_gateway = true
+  # In VPCs fronted by alterNAT (see alternat.tf), alterNAT owns the 0.0.0.0/0
+  # route and the NAT gateway is only a standby. Point the module's route at an
+  # unused RFC 5737 range so terraform doesn't fight alterNAT over the default route.
+  nat_gateway_destination_cidr_block = contains(local.alternat_vpcs, each.key) ? "192.0.2.0/24" : "0.0.0.0/0"
+
   enable_dns_hostnames = true
 
   # Subnet tags so EKS can discover where to place load balancers.
