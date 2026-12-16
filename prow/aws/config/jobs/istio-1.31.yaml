@@ -941,6 +941,7 @@ jobs:
   - make
   - benchtest
   - report-benchtest
+  cron: 0 7 * * 1
   env:
   - name: BUILD_WITH_CONTAINER
     value: "0"
@@ -1165,7 +1166,7 @@ jobs:
         cpu: "8"
         memory: 3Gi
   types:
-  - postsubmit
+  - periodic
 - command:
   - entrypoint
   - prow/integ-suite-kind.sh

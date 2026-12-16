@@ -4,6 +4,63 @@ periodics:
     testgrid-alert-email: istio-oncall@googlegroups.com
     testgrid-dashboards: istio_release-1.32_istio_periodic
     testgrid-num-failures-to-alert: "1"
+  cron: 0 7 * * 1
+  decorate: true
+  extra_refs:
+  - base_ref: release-1.32
+    org: istio
+    path_alias: istio.io/istio
+    repo: istio
+  name: benchmark-report_istio_release-1.32_periodic
+  spec:
+    automountServiceAccountToken: false
+    containers:
+    - command:
+      - entrypoint
+      - make
+      - benchtest
+      - report-benchtest
+      env:
+      - name: BUILD_WITH_CONTAINER
+        value: "0"
+      - name: GOPROXY
+        value: http://athens.athens.svc.cluster.local:3000|direct
+      - name: GCP_SECRETS
+        value: '[{"secret":"cf_r2_istio-prow_credentials","project":"istio-testing","env":"CF_CREDENTIALS"}]'
+      image: 678412441677.dkr.ecr.us-west-2.amazonaws.com/ghcr/istio/testing/build-tools:release-1.32-f03dc190ffca2d139d72fd1c04d2fd9ec78cb23e
+      name: ""
+      resources:
+        limits:
+          memory: 24Gi
+        requests:
+          cpu: "15"
+          memory: 8Gi
+      securityContext:
+        privileged: true
+      volumeMounts:
+      - mountPath: /home/prow/go/pkg
+        name: build-cache
+        subPath: gomod
+      - mountPath: /gocache
+        name: build-cache
+        subPath: gocache
+    nodeSelector:
+      kubernetes.io/arch: amd64
+      testing: trusted
+    tolerations:
+    - effect: NoSchedule
+      key: testing
+      operator: Equal
+      value: trusted
+    volumes:
+    - hostPath:
+        path: /var/tmp/prow/cache
+        type: DirectoryOrCreate
+      name: build-cache
+- annotations:
+    testgrid-alert-email: istio-oncall@googlegroups.com
+    testgrid-dashboards: istio_release-1.32_istio_periodic
+    testgrid-num-failures-to-alert: "1"
   cron: 0 7 * * *
   decorate: true
   extra_refs:
@@ -200,60 +257,6 @@ periodics:
       name: build-cache
 postsubmits:
   istio/istio:
-  - annotations:
-      testgrid-alert-email: istio-oncall@googlegroups.com
-      testgrid-dashboards: istio_release-1.32_istio_postsubmit
-      testgrid-num-failures-to-alert: "1"
-    branches:
-    - ^release-1.32$
-    decorate: true
-    name: benchmark-report_istio_release-1.32_postsubmit
-    path_alias: istio.io/istio
-    spec:
-      automountServiceAccountToken: false
-      containers:
-      - command:
-        - entrypoint
-        - make
-        - benchtest
-        - report-benchtest
-        env:
-        - name: BUILD_WITH_CONTAINER
-          value: "0"
-        - name: GOPROXY
-          value: http://athens.athens.svc.cluster.local:3000|direct
-        - name: GCP_SECRETS
-          value: '[{"secret":"cf_r2_istio-prow_credentials","project":"istio-testing","env":"CF_CREDENTIALS"}]'
-        image: 678412441677.dkr.ecr.us-west-2.amazonaws.com/ghcr/istio/testing/build-tools:release-1.32-f03dc190ffca2d139d72fd1c04d2fd9ec78cb23e
-        name: ""
-        resources:
-          limits:
-            memory: 24Gi
-          requests:
-            cpu: "15"
-            memory: 8Gi
-        securityContext:
-          privileged: true
-        volumeMounts:
-        - mountPath: /home/prow/go/pkg
-          name: build-cache
-          subPath: gomod
-        - mountPath: /gocache
-          name: build-cache
-          subPath: gocache
-      nodeSelector:
-        kubernetes.io/arch: amd64
-        testing: trusted
-      tolerations:
-      - effect: NoSchedule
-        key: testing
-        operator: Equal
-        value: trusted
-      volumes:
-      - hostPath:
-          path: /var/tmp/prow/cache
-          type: DirectoryOrCreate
-        name: build-cache
   - annotations:
       testgrid-alert-email: istio-oncall@googlegroups.com
       testgrid-dashboards: istio_release-1.32_istio_postsubmit
