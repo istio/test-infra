@@ -33,7 +33,8 @@ jobs:
     resources: dedicated
 
   - name: benchmark-report
-    types: [postsubmit]
+    types: [periodic]
+    cron: "0 7 * * 1" # starts every Monday at 07:00AM UTC
     command: [entrypoint, make, benchtest, report-benchtest]
     resources: dedicated
     requirements: [cf-r2-istio-prow-auth, trusted]
