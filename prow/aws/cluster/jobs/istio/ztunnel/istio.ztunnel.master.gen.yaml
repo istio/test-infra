@@ -11,21 +11,6 @@ postsubmits:
     name: coverage_ztunnel_postsubmit
     path_alias: istio.io/ztunnel
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - preference:
-              matchExpressions:
-              - key: cloud.google.com/machine-family
-                operator: In
-                values:
-                - c3
-                - c3d
-                - n4
-                - c4d
-                - c4a
-                - c4
-            weight: 1
       automountServiceAccountToken: false
       containers:
       - command:
@@ -75,21 +60,6 @@ postsubmits:
     name: release-arm64_ztunnel_postsubmit
     path_alias: istio.io/ztunnel
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - preference:
-              matchExpressions:
-              - key: cloud.google.com/machine-family
-                operator: In
-                values:
-                - c3
-                - c3d
-                - n4
-                - c4d
-                - c4a
-                - c4
-            weight: 1
       automountServiceAccountToken: false
       containers:
       - command:
@@ -151,21 +121,6 @@ postsubmits:
     name: release_ztunnel_postsubmit
     path_alias: istio.io/ztunnel
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - preference:
-              matchExpressions:
-              - key: cloud.google.com/machine-family
-                operator: In
-                values:
-                - c3
-                - c3d
-                - n4
-                - c4d
-                - c4a
-                - c4
-            weight: 1
       automountServiceAccountToken: false
       containers:
       - command:
@@ -223,21 +178,6 @@ postsubmits:
     name: test_ztunnel_postsubmit
     path_alias: istio.io/ztunnel
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - preference:
-              matchExpressions:
-              - key: cloud.google.com/machine-family
-                operator: In
-                values:
-                - c3
-                - c3d
-                - n4
-                - c4d
-                - c4a
-                - c4
-            weight: 1
       automountServiceAccountToken: false
       containers:
       - command:
@@ -296,21 +236,6 @@ presubmits:
     path_alias: istio.io/ztunnel
     rerun_command: /test bench
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - preference:
-              matchExpressions:
-              - key: cloud.google.com/machine-family
-                operator: In
-                values:
-                - c3
-                - c3d
-                - n4
-                - c4d
-                - c4a
-                - c4
-            weight: 1
       automountServiceAccountToken: false
       containers:
       - command:
@@ -360,21 +285,6 @@ presubmits:
     path_alias: istio.io/ztunnel
     rerun_command: /test test
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - preference:
-              matchExpressions:
-              - key: cloud.google.com/machine-family
-                operator: In
-                values:
-                - c3
-                - c3d
-                - n4
-                - c4d
-                - c4a
-                - c4
-            weight: 1
       automountServiceAccountToken: false
       containers:
       - command:

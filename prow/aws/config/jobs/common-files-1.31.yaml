@@ -76,23 +76,6 @@ jobs:
         project: istio-testing
         secret: cf_r2_public_buckets_ro_credentials
     cratescache:
-      podSpec:
-        affinity:
-          nodeAffinity:
-            preferredDuringSchedulingIgnoredDuringExecution:
-            - preference:
-                matchExpressions:
-                - key: cloud.google.com/machine-family
-                  operator: In
-                  values:
-                  - c3
-                  - c3d
-                  - n4
-                  - c4d
-                  - c4a
-                  - c4
-              weight: 1
-        containers: null
       volumeMounts:
       - mountPath: /home/.cargo
         name: build-cache
@@ -291,23 +274,6 @@ jobs:
         project: istio-testing
         secret: cf_r2_public_buckets_ro_credentials
     cratescache:
-      podSpec:
-        affinity:
-          nodeAffinity:
-            preferredDuringSchedulingIgnoredDuringExecution:
-            - preference:
-                matchExpressions:
-                - key: cloud.google.com/machine-family
-                  operator: In
-                  values:
-                  - c3
-                  - c3d
-                  - n4
-                  - c4d
-                  - c4a
-                  - c4
-              weight: 1
-        containers: null
       volumeMounts:
       - mountPath: /home/.cargo
         name: build-cache
@@ -510,23 +476,6 @@ jobs:
         project: istio-testing
         secret: cf_r2_public_buckets_ro_credentials
     cratescache:
-      podSpec:
-        affinity:
-          nodeAffinity:
-            preferredDuringSchedulingIgnoredDuringExecution:
-            - preference:
-                matchExpressions:
-                - key: cloud.google.com/machine-family
-                  operator: In
-                  values:
-                  - c3
-                  - c3d
-                  - n4
-                  - c4d
-                  - c4a
-                  - c4
-              weight: 1
-        containers: null
       volumeMounts:
       - mountPath: /home/.cargo
         name: build-cache
@@ -733,23 +682,6 @@ jobs:
         project: istio-testing
         secret: cf_r2_public_buckets_ro_credentials
     cratescache:
-      podSpec:
-        affinity:
-          nodeAffinity:
-            preferredDuringSchedulingIgnoredDuringExecution:
-            - preference:
-                matchExpressions:
-                - key: cloud.google.com/machine-family
-                  operator: In
-                  values:
-                  - c3
-                  - c3d
-                  - n4
-                  - c4d
-                  - c4a
-                  - c4
-              weight: 1
-        containers: null
       volumeMounts:
       - mountPath: /home/.cargo
         name: build-cache
@@ -943,23 +875,6 @@ requirement_presets:
       project: istio-testing
       secret: cf_r2_public_buckets_ro_credentials
   cratescache:
-    podSpec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - preference:
-              matchExpressions:
-              - key: cloud.google.com/machine-family
-                operator: In
-                values:
-                - c3
-                - c3d
-                - n4
-                - c4d
-                - c4a
-                - c4
-            weight: 1
-      containers: null
     volumeMounts:
     - mountPath: /home/.cargo
       name: build-cache
