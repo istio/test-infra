@@ -2,10 +2,6 @@
 postsubmits:
   istio/istio:
   - always_run: false
-    annotations:
-      testgrid-alert-email: istio-oncall@googlegroups.com
-      testgrid-dashboards: istio_istio_postsubmit
-      testgrid-num-failures-to-alert: "1"
     branches:
     - ^experimental-.*
     decorate: true
@@ -68,8 +64,6 @@ postsubmits:
 presubmits:
   istio/istio:
   - always_run: false
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -116,8 +110,6 @@ presubmits:
         name: build-cache
     trigger: ((?m)^/test( | .* )benchmark,?($|\s.*))|((?m)^/test( | .* )benchmark_istio,?($|\s.*))
   - always_run: false
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -171,8 +163,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )bookinfo-build,?($|\s.*))|((?m)^/test( | .* )bookinfo-build_istio,?($|\s.*))
   - always_run: false
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -254,8 +244,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )experimental-tracing,?($|\s.*))|((?m)^/test( | .*
       )experimental-tracing_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -303,8 +291,6 @@ presubmits:
         name: build-cache
     trigger: ((?m)^/test( | .* )gencheck,?($|\s.*))|((?m)^/test( | .* )gencheck_istio,?($|\s.*))
   - always_run: false
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -353,8 +339,6 @@ presubmits:
         name: build-cache
     trigger: ((?m)^/test( | .* )govulncheck,?($|\s.*))|((?m)^/test( | .* )govulncheck_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -429,8 +413,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-agentgateway,?($|\s.*))|((?m)^/test( | .* )integ-agentgateway_istio,?($|\s.*))
   - always_run: false
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -510,8 +492,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-ambient-calico,?($|\s.*))|((?m)^/test( | .*
       )integ-ambient-calico_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -591,8 +571,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-ambient-dual,?($|\s.*))|((?m)^/test( | .* )integ-ambient-dual_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -672,8 +650,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-ambient-ipv6,?($|\s.*))|((?m)^/test( | .* )integ-ambient-ipv6_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -753,8 +729,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-ambient-mc,?($|\s.*))|((?m)^/test( | .* )integ-ambient-mc_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -832,8 +806,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-ambient-nftables,?($|\s.*))|((?m)^/test( | .*
       )integ-ambient-nftables_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -912,8 +884,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-ambient-owned-cni,?($|\s.*))|((?m)^/test( |
       .* )integ-ambient-owned-cni_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -989,8 +959,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-ambient,?($|\s.*))|((?m)^/test( | .* )integ-ambient_istio,?($|\s.*))
   - always_run: false
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1067,8 +1035,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-assertion,?($|\s.*))|((?m)^/test( | .* )integ-assertion_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1145,8 +1111,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-basic-arm64,?($|\s.*))|((?m)^/test( | .* )integ-basic-arm64_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1220,8 +1184,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-cni,?($|\s.*))|((?m)^/test( | .* )integ-cni_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1295,8 +1257,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-distroless,?($|\s.*))|((?m)^/test( | .* )integ-distroless_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1372,8 +1332,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-ds,?($|\s.*))|((?m)^/test( | .* )integ-ds_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1451,8 +1409,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-gateway-api-only,?($|\s.*))|((?m)^/test( | .*
       )integ-gateway-api-only_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1524,8 +1480,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-helm,?($|\s.*))|((?m)^/test( | .* )integ-helm_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1601,8 +1555,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-ipv6,?($|\s.*))|((?m)^/test( | .* )integ-ipv6_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1678,8 +1630,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-pilot-cni-nftables,?($|\s.*))|((?m)^/test( |
       .* )integ-pilot-cni-nftables_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1757,8 +1707,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-pilot-filebasedkubeconfig,?($|\s.*))|((?m)^/test(
       | .* )integ-pilot-filebasedkubeconfig_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1837,8 +1785,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-pilot-istiodremote-mc,?($|\s.*))|((?m)^/test(
       | .* )integ-pilot-istiodremote-mc_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1917,8 +1863,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-pilot-istiodremote,?($|\s.*))|((?m)^/test( |
       .* )integ-pilot-istiodremote_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -1993,8 +1937,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-pilot-multicluster,?($|\s.*))|((?m)^/test( |
       .* )integ-pilot-multicluster_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2066,8 +2008,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-pilot,?($|\s.*))|((?m)^/test( | .* )integ-pilot_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2146,8 +2086,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-security-istiodremote,?($|\s.*))|((?m)^/test(
       | .* )integ-security-istiodremote_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2222,8 +2160,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-security-multicluster,?($|\s.*))|((?m)^/test(
       | .* )integ-security-multicluster_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2295,8 +2231,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-security,?($|\s.*))|((?m)^/test( | .* )integ-security_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2371,8 +2305,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-telemetry-discovery,?($|\s.*))|((?m)^/test(
       | .* )integ-telemetry-discovery_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2451,8 +2383,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )integ-telemetry-istiodremote,?($|\s.*))|((?m)^/test(
       | .* )integ-telemetry-istiodremote_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2526,8 +2456,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-telemetry-mc,?($|\s.*))|((?m)^/test( | .* )integ-telemetry-mc_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2599,8 +2527,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )integ-telemetry,?($|\s.*))|((?m)^/test( | .* )integ-telemetry_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2645,8 +2571,6 @@ presubmits:
         name: build-cache
     trigger: ((?m)^/test( | .* )lint,?($|\s.*))|((?m)^/test( | .* )lint_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2696,8 +2620,6 @@ presubmits:
         name: build-cache
     trigger: ((?m)^/test( | .* )macbuildcheck,?($|\s.*))|((?m)^/test( | .* )macbuildcheck_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2746,8 +2668,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )release-test,?($|\s.*))|((?m)^/test( | .* )release-test_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2802,8 +2722,6 @@ presubmits:
         name: build-cache
     trigger: ((?m)^/test( | .* )unit-tests-arm64,?($|\s.*))|((?m)^/test( | .* )unit-tests-arm64_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true
@@ -2853,8 +2771,6 @@ presubmits:
         name: build-cache
     trigger: ((?m)^/test( | .* )unit-tests,?($|\s.*))|((?m)^/test( | .* )unit-tests_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: istio_istio
     branches:
     - ^experimental-.*
     decorate: true

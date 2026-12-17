@@ -2,9 +2,6 @@
 periodics:
 - annotations:
     description: This is an annotation for a job description
-    testgrid-alert-email: istio-oncall@googlegroups.com
-    testgrid-dashboards: gerrit.istio_istio_periodic
-    testgrid-num-failures-to-alert: "1"
     whatever-annotation-name: whatever-annotation-value
   cron: 0 2 * * *
   decorate: true
@@ -52,11 +49,7 @@ periodics:
       name: build-cache
   tags:
   - 'prowDashPrefix: periodic-job'
-- annotations:
-    testgrid-alert-email: istio-oncall@googlegroups.com
-    testgrid-dashboards: gerrit.istio_istio_periodic
-    testgrid-num-failures-to-alert: "1"
-  cron: 0 2 * * *
+- cron: 0 2 * * *
   decorate: true
   extra_refs:
   - base_ref: master
@@ -104,11 +97,7 @@ periodics:
       name: build-cache
 postsubmits:
   gerrit.istio/istio:
-  - annotations:
-      testgrid-alert-email: istio-oncall@googlegroups.com
-      testgrid-dashboards: gerrit.istio_istio_postsubmit
-      testgrid-num-failures-to-alert: "1"
-    branches:
+  - branches:
     - ^master$
     decorate: true
     name: test_istio_postsubmit
@@ -147,8 +136,6 @@ postsubmits:
 presubmits:
   gerrit.istio/istio:
   - always_run: true
-    annotations:
-      testgrid-dashboards: gerrit.istio_istio
     branches:
     - ^master$
     decorate: true
@@ -195,8 +182,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )custom-node-selector,?($|\s.*))|((?m)^/test( | .*
       )custom-node-selector_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: gerrit.istio_istio
     branches:
     - ^master$
     cluster: arm64-cluster
@@ -241,8 +226,6 @@ presubmits:
         name: build-cache
     trigger: ((?m)^/test( | .* )multi-arch-arm64,?($|\s.*))|((?m)^/test( | .* )multi-arch-arm64_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: gerrit.istio_istio
     branches:
     - ^master$
     cluster: arm64-cluster
@@ -289,8 +272,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )multi-arch-param-arm64,?($|\s.*))|((?m)^/test( | .*
       )multi-arch-param-arm64_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: gerrit.istio_istio
     branches:
     - ^master$
     decorate: true
@@ -330,8 +311,6 @@ presubmits:
         name: build-cache
     trigger: ((?m)^/test( | .* )multi-arch-param,?($|\s.*))|((?m)^/test( | .* )multi-arch-param_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: gerrit.istio_istio
     branches:
     - ^master$
     decorate: true
@@ -370,8 +349,6 @@ presubmits:
         name: build-cache
     trigger: ((?m)^/test( | .* )multi-arch,?($|\s.*))|((?m)^/test( | .* )multi-arch_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: gerrit.istio_istio
     branches:
     - ^master$
     decorate: true
@@ -440,8 +417,6 @@ presubmits:
         name: docker-root
     trigger: ((?m)^/test( | .* )presubmit-kind,?($|\s.*))|((?m)^/test( | .* )presubmit-kind_istio,?($|\s.*))
   - always_run: true
-    annotations:
-      testgrid-dashboards: gerrit.istio_istio
     branches:
     - ^master$
     decorate: true
@@ -489,8 +464,6 @@ presubmits:
     trigger: ((?m)^/test( | .* )presubmit-skipped,?($|\s.*))|((?m)^/test( | .* )presubmit-skipped_istio,?($|\s.*))|((?m)^/test
       basic(\s+|$))
   - always_run: true
-    annotations:
-      testgrid-dashboards: gerrit.istio_istio
     branches:
     - ^master$
     decorate: true
@@ -531,8 +504,6 @@ presubmits:
         name: build-cache
     trigger: ((?m)^/test( | .* )secret,?($|\s.*))|((?m)^/test( | .* )secret_istio,?($|\s.*))
   - always_run: false
-    annotations:
-      testgrid-dashboards: gerrit.istio_istio
     branches:
     - ^master$
     decorate: true

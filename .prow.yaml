@@ -2,7 +2,7 @@ presubmits:
 
 - name: pull-test-infra-prow-checkconfig
   decorate: true
-  run_if_changed: '^(\.prow|prow/gcp/(config|plugins|cluster/jobs/.*))\.yaml$'
+  run_if_changed: '^(\.prow|prow/aws/(config|plugins|cluster/jobs/.*))\.yaml$'
   spec:
     nodeSelector:
       kubernetes.io/arch: amd64
@@ -11,9 +11,9 @@ presubmits:
       command:
       - checkconfig
       args:
-      - --config-path=prow/gcp/config.yaml
-      - --job-config-path=prow/gcp/cluster/jobs
-      - --plugin-config=prow/gcp/plugins.yaml
+      - --config-path=prow/aws/config.yaml
+      - --job-config-path=prow/aws/cluster/jobs
+      - --plugin-config=prow/aws/plugins.yaml
       - --prow-yaml-repo-name=$(REPO_OWNER)/$(REPO_NAME)
       - --strict
       - --exclude-warning=mismatched-tide

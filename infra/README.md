@@ -88,7 +88,6 @@ Below catalogs all of the GCS buckets in one
 | artifacts.istio-release.appspot.com                     | istio-release            | Critical   | gcr.io/istio-release                                                                           |
 | istio-release                                           | istio-io                 | Critical   | Production GCS artifacts of our releases                                                       |
 | artifacts.istio-testing.appspot.com                     | istio-testing            | Important  | gcr.io/istio-testing                                                                           |
-| istio-testgrid                                          | istio-testing            | Important  | Used by testgrid                                                                               |
 | istio-build                                             | istio-testing            | Important  | Holds release artifacts for proxy, ztunnel, etc                                                |
 | istio-build-private                                     | istio-prow-private       | Important  | Mirrors gs://istio-build                                                                       |
 | istio-prow                                              | istio-testing            | Important  | Stores all our test artifacts and results                                                      |

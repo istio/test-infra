@@ -657,7 +657,6 @@ var ServiceAccounts = map[string]Sensitivity{
 	"prowjob-rbe":                  MediumPrivilege,
 	"prowjob-github-read":          MediumPrivilege,
 	"prow-deployer":                HighPrivilege,
-	"testgrid-updater":             HighPrivilege,
 	"prowjob-testing-write":        HighPrivilege,
 	"prowjob-proxy-postsubmit":     HighPrivilege,
 	"prowjob-github-istio-testing": HighPrivilege,

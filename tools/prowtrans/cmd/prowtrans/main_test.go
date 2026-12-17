@@ -103,7 +103,7 @@ func TestProwTrans(t *testing.T) {
 		},
 		{
 			name: "override annotations",
-			args: []string{"--mapping=istio=istio-private", "--annotations=testgrid-create-test-group=false"},
+			args: []string{"--mapping=istio=istio-private", "--annotations=example.com/visibility=private"},
 		},
 		{
 			name: "sort ascending",

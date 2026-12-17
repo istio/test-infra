@@ -45,13 +45,6 @@ node_selector:
 # The GCS bucket to upload the logs and artifacts.
 gcs_log_bucket: istio-testing
 
-# Testgrid config for all the jobs.
-# Note num_failures_to_alert will only be set for postsubmit and periodic jobs.
-testgrid_config:
-  enabled: true
-  alert_email: istio-oncall@googlegroups.com
-  num_failures_to_alert: "1"
-
 # A map of preset resource allocations that can be referenced in each meta config file.
 resources_presets:
   default:

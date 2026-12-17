@@ -1,10 +1,6 @@
 postsubmits:
   istio/test-infra:
   - name: deploy-prow_test-infra_postsubmit
-    annotations:
-      testgrid-alert-email: istio-oncall@googlegroups.com
-      testgrid-dashboards: istio_test-infra_postsubmit
-      testgrid-num-failures-to-alert: "1"
     branches:
     - ^master$
     cluster: test-infra-trusted
@@ -20,8 +16,7 @@ postsubmits:
         - aborted
         - error
         report_template: 'Deploying prow: {{.Status.State}}. <{{.Spec.Refs.BaseLink}}|Commit
-          {{.Spec.Refs.BaseSHA}}> <{{.Status.URL}}|View logs> <https://testgrid.k8s.io/istio_test-infra_postsubmit#deploy-prow_test-infra_postsubmit|Job
-          history on Testgrid>'
+          {{.Spec.Refs.BaseSHA}}> <{{.Status.URL}}|View logs>'
     run_if_changed: ^prow/aws/cluster/(?:gcsweb/|build/|private/|[^/]+\.yaml$)
     spec:
       serviceAccountName: prow-deployer
@@ -62,8 +57,6 @@ periodics:
   - org: istio
     repo: test-infra
     base_ref: master
-  annotations:
-    testgrid-create-test-group: "false"
   spec:
     automountServiceAccountToken: false
     containers:
