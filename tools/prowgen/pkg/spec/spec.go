@@ -34,8 +34,6 @@ type BaseConfig struct {
 	PathAliases map[string]string `json:"path_aliases,omitempty"`
 
 	ClusterOverrides map[string]string `json:"cluster_overrides,omitempty"`
-
-	TestgridConfig TestgridConfig `json:"testgrid_config,omitempty"`
 }
 
 func (baseConfig *BaseConfig) DeepCopy() BaseConfig {
@@ -45,12 +43,6 @@ func (baseConfig *BaseConfig) DeepCopy() BaseConfig {
 		log.Fatalf("Failed to unmarshal BaseConfig: %v", err)
 	}
 	return newBaseConfig
-}
-
-type TestgridConfig struct {
-	Enabled            bool   `json:"enabled,omitempty"`
-	AlertEmail         string `json:"alert_email,omitempty"`
-	NumFailuresToAlert string `json:"num_failures_to_alert,omitempty"`
 }
 
 // JobsConfig represents the fields that can be defined in a meta job file, and

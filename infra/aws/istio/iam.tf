@@ -143,7 +143,6 @@ locals {
         "cf_r2_istio-prow_credentials",
         "cf_r2_istio-prow-private_credentials",
         "cf_r2_istio-release_credentials",
-        "cf_r2_istio-testgrid_credentials",
       ]
       write = [
         "cf_r2_istio-build_credentials",
@@ -153,7 +152,6 @@ locals {
         "cf_r2_istio-prow_credentials",
         "cf_r2_istio-prow-private_credentials",
         "cf_r2_istio-release_credentials",
-        "cf_r2_istio-testgrid_credentials",
       ]
       associations = { prow = { namespace = "cloudflare-secret-rotation", service_account = "cloudflare-rotator" } }
     }

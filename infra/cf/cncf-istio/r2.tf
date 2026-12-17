@@ -11,19 +11,6 @@ resource "cloudflare_r2_custom_domain" "istio-release" {
   zone_id     = var.zone_id
 }
 
-resource "cloudflare_r2_bucket" "istio-testgrid" {
-  account_id = var.account_id
-  name       = "istio-testgrid"
-}
-
-resource "cloudflare_r2_custom_domain" "istio-testgrid" {
-  account_id  = var.account_id
-  domain      = "istio-testgrid.r2.istio.io"
-  enabled     = true
-  bucket_name = cloudflare_r2_bucket.istio-testgrid.name
-  zone_id     = var.zone_id
-}
-
 resource "cloudflare_r2_bucket" "istio-build" {
   account_id = var.account_id
   name       = "istio-build"
@@ -84,7 +71,6 @@ locals {
     cloudflare_r2_bucket.istio-prow.name,
     cloudflare_r2_bucket.istio-prerelease.name,
     cloudflare_r2_bucket.istio-release.name,
-    cloudflare_r2_bucket.istio-testgrid.name,
   ])
 }
 
