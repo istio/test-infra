@@ -398,22 +398,6 @@ jobs:
     command: [entrypoint, prow/integ-suite-kind.sh, --node-image, 678412441677.dkr.ecr.us-west-2.amazonaws.com/docker/kindest/node:v1.36.4, test.integration.helm.kube]
     requirements: [kind, ecr]
 
-  - name: integ-k8s-133
-    types: [postsubmit]
-    command:
-      - entrypoint
-      - prow/integ-suite-kind.sh
-      - --node-image
-      - 678412441677.dkr.ecr.us-west-2.amazonaws.com/docker/kindest/node:v1.33.7
-      - --kind-config
-      - prow/config/v1beta3.yaml
-      - test.integration.kube
-    requirements: [kind, ecr]
-    timeout: 4h
-    env:
-      - name: INTEGRATION_TEST_FLAGS
-        value: " --istio.test.retries=1 "
-
   - name: integ-k8s-134
     types: [postsubmit]
     command:
