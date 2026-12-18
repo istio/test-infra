@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: deck-private
   namespace: default
+  annotations:
+    alb.ingress.kubernetes.io/healthcheck-path: /ping
 spec:
   selector:
     app: deck-private
