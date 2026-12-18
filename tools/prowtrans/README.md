@@ -13,12 +13,6 @@ Install using Golang:
 GO111MODULE="on" go get -u istio.io/test-infra/tools/prowtrans/cmd/prowtrans
 ```
 
-Install using Docker:
-
-```shell
-docker pull gcr.io/istio-testing/prowtrans:latest
-```
-
 Install from source:
 
 ```shell
@@ -34,20 +28,6 @@ Run using Golang:
 
 ```shell
 prowtrans <options>
-```
-
-Run using Docker:
-
-```shell
-docker run gcr.io/istio-testing/prowtrans:latest <options>
-```
-
-```shell
-export INPUT="/prow/config/jobs"
-export CONFIGS="/prow/config/istio-private_jobs"
-docker run --mount type=bind,source="$(pwd)/prow",target="/prow" \
-    gcr.io/istio-testing/prowtrans:latest \
-    --configs=${CONFIGS} --input=${INPUT}
 ```
 
 The following is a list of supported options for `prowtrans`. The only **required** option is `-m, --mapping`, which is the translation mapping between public/private Github organizations.

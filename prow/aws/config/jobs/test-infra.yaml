@@ -29,40 +29,6 @@ jobs:
     node_selector:
       prod: prow
 
-  - name: push-prowgen
-    service_account_name: prowjob-testing-write
-    types: [postsubmit]
-    regex: '^tools/prowgen/.*$'
-    cluster: test-infra-trusted
-    max_concurrency: 1
-    command:
-    - entrypoint
-    - make
-    - -C
-    - tools/prowgen
-    - deploy
-    requirements: [docker]
-    excluded_requirements: [cache]
-    node_selector:
-      prod: prow
-
-  - name: push-prowtrans
-    service_account_name: prowjob-testing-write
-    types: [postsubmit]
-    regex: '^tools/prowtrans/.*$'
-    cluster: test-infra-trusted
-    max_concurrency: 1
-    command:
-    - entrypoint
-    - make
-    - -C
-    - tools/prowtrans
-    - deploy
-    requirements: [docker]
-    excluded_requirements: [cache]
-    node_selector:
-      prod: prow
-
   - name: bump-k8s-prow-images
     types: [periodic]
     cron: "05 15-23 * * 1-5"  # Run at 7:05-15:05 PST (15:05 UTC) Mon-Fri
