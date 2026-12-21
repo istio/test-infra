@@ -144,8 +144,7 @@ branch-protection:
     istio:
       # Enable protection for all repos
       protect: true
-      # Only branches whose jobs live in prow/aws are managed here (unmanaged: false);
-      # all other branches are managed by the GCP branchprotector.
+      # Only branches marked unmanaged: false are managed by the AWS branchprotector.
       unmanaged: true
       # Every repo requires CLA to pass
       required_status_checks:
@@ -335,6 +334,12 @@ branch-protection:
               restrictions:
                 teams:
                   - release-managers-1.30
+            release-1.31: &release131
+              protect: true
+              unmanaged: false
+              restrictions:
+                teams:
+                  - release-managers-1.31
             release-1.32: &release132
               protect: true
               unmanaged: false
@@ -454,6 +459,8 @@ branch-protection:
               <<: *release129
             release-1.30:
               <<: *release130
+            release-1.31:
+              <<: *release131
             release-1.32:
               <<: *release132
         proxy:
@@ -490,8 +497,7 @@ branch-protection:
             v0-c++:
               protect: true
         sail-operator:
-          # The AWS branchprotector only manages main and release-1.31 (jobs in prow/aws);
-          # the other branches are managed by the GCP branchprotector.
+          # The AWS branchprotector only manages main and release-1.31.
           required_status_checks:
             contexts:
             - EasyCLA
