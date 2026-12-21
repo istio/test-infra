@@ -42,6 +42,32 @@ postsubmits:
           privileged: true
 
 periodics:
+- cron: "05 15-23 * * 1-5"
+  name: ci-prow-autobump
+  cluster: test-infra-trusted
+  decorate: true
+  extra_refs:
+  - org: istio
+    repo: test-infra
+    base_ref: master
+  annotations:
+    testgrid-create-test-group: "false"
+  spec:
+    automountServiceAccountToken: false
+    containers:
+    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261028-c06373a3e
+      command:
+      - generic-autobumper
+      args:
+      - --config=prow/aws/istio-autobump-config.yaml
+      volumeMounts:
+      - name: github
+        mountPath: /etc/github-token
+        readOnly: true
+    volumes:
+    - name: github
+      secret:
+        secretName: github-istio-testing-pusher
 # Manages istio/* release-1.31 and release-1.32, and istio-ecosystem/sail-operator.
 # Other istio branches are marked `unmanaged: true` in prow/aws/config.yaml.
 - cron: "24 * * * *"  # Every hour at 24 minutes past the hour
@@ -59,7 +85,7 @@ periodics:
   spec:
     automountServiceAccountToken: false
     containers:
-    - image: us-docker.pkg.dev/k8s-infra-prow/images/branchprotector:v20260526-71428b9c2
+    - image: us-docker.pkg.dev/k8s-infra-prow/images/branchprotector:v20261028-c06373a3e
       command:
       - branchprotector
       args:

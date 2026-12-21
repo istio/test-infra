@@ -31,7 +31,7 @@ var="IMAGE_VERSION"
 source='$AUTOMATOR_ROOT_DIR/files/common/scripts/setup_env.sh'
 
 get_opts() {
-  if opt="$(getopt -o '' -l pre:,post:,image:,tag:,paths:,key:,var:,source: -n "$(basename "$0")" -- "$@")"; then
+  if opt="$(getopt -o '' -l pre:,post:,image:,tag:,paths:,key:,var:,source:,source-url: -n "$(basename "$0")" -- "$@")"; then
     eval set -- "$opt"
   else
     print_error_and_exit "unable to parse options"
@@ -71,6 +71,10 @@ get_opts() {
       source="$2"
       shift 2
       ;;
+    --source-url)
+      source_url="$2"
+      shift 2
+      ;;
     --)
       shift
       break
@@ -88,7 +92,12 @@ resolve() {
   paths="$(evaluate_tmpl "$paths")"
   source="$(evaluate_tmpl "$source")"
 
-  resolved_tag="$(grep -Pom1 "$var.*?\K$tag" "$source")"
+  if [[ -n "${source_url:-}" ]]; then
+    resolved_tag="$(curl -fsSL --retry 3 "$source_url" |
+      jq -er --arg key "$var" --arg pattern "$tag" '.[$key] | strings | select(test("^(" + $pattern + ")$"))')"
+  else
+    resolved_tag="$(grep -Pom1 "$var.*?\K$tag" "$source")"
+  fi
   resolved_paths="$(split_on_commas "$paths")"
 }
 
