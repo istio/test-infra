@@ -42,9 +42,8 @@ postsubmits:
           privileged: true
 
 periodics:
-# Only manages istio/* release-1.32 and istio-ecosystem/sail-operator for now; everything
-# else is handled by the GCP branchprotector. Branches whose jobs are still on GCP are marked
-# `unmanaged: true` in prow/aws/config.yaml.
+# Manages istio/* release-1.31 and release-1.32, and istio-ecosystem/sail-operator.
+# Other istio branches are marked `unmanaged: true` in prow/aws/config.yaml.
 - cron: "24 * * * *"  # Every hour at 24 minutes past the hour
   name: ci-test-infra-branchprotector
   cluster: test-infra-trusted
