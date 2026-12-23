@@ -1,6 +1,11 @@
 # ACM certificate for the public HTTPS webhook endpoint (aws.prow.istio.io),
 # served by the `prow` control-plane ALB (prow/aws/cluster/tls-ing.yaml).
-# Cloudflare manages the DNS validation record using the output below.
+# Cloudflare manages the DNS validation records using the outputs below
+# (infra/cf/cncf-istio/dns.tf). For a new cert, apply in this order:
+#   1. here: terraform apply -target=aws_acm_certificate.<name>
+#   2. infra/cf/cncf-istio: terraform apply -target=cloudflare_dns_record.<name>_acm_validation
+#   3. here: terraform apply (validation waits for the cert to be ISSUED)
+#   4. infra/cf/cncf-istio: terraform apply (DNS cutover)
 resource "aws_acm_certificate" "aws_prow_istio_io" {
   domain_name       = "aws.prow.istio.io"
   validation_method = "DNS"
