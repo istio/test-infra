@@ -67,6 +67,62 @@ periodics:
         path: /var/tmp/prow/cache
         type: DirectoryOrCreate
       name: build-cache
+- cluster: test-infra-trusted
+  cron: 10 15 * * *
+  decorate: true
+  extra_refs:
+  - base_ref: master
+    org: istio
+    path_alias: istio.io/test-infra
+    repo: test-infra
+  name: bump-oauth2-proxy-image_test-infra_periodic
+  spec:
+    automountServiceAccountToken: false
+    containers:
+    - command:
+      - entrypoint
+      - ./tools/automator/automator.sh
+      - --org=$AUTOMATOR_ORG
+      - --repo=test-infra
+      - --branch=master
+      - '--title=Automator: bump oauth2-proxy image'
+      - --modifier=bump-oauth2-proxy-image
+      - --token-env
+      - --script-path=../test-infra/tools/automator/scripts/update-images.sh
+      - --
+      - --source-url=https://api.github.com/repos/oauth2-proxy/oauth2-proxy/releases/latest
+      - --paths=prow/aws/cluster/deck_private_deployment.yaml
+      - --image=quay[.]io/oauth2-proxy/oauth2-proxy
+      - --tag=v[0-9]+[.][0-9]+[.][0-9]+
+      - --var=tag_name
+      env:
+      - name: AUTOMATOR_ORG
+        value: istio
+      - name: BUILD_WITH_CONTAINER
+        value: "0"
+      - name: GH_TOKEN
+        valueFrom:
+          secretKeyRef:
+            key: oauth
+            name: github-istio-testing-pusher
+      - name: GOPROXY
+        value: http://athens.athens.svc.cluster.local:3000|direct
+      - name: GOMAXPROCS
+        value: "3"
+      image: 678412441677.dkr.ecr.us-west-2.amazonaws.com/ghcr/istio/testing/build-tools:master-cb921ef838902a154b721a31c65c98b2d5d09bdf
+      name: ""
+      resources:
+        limits:
+          cpu: "3"
+          memory: 24Gi
+        requests:
+          cpu: "1"
+          memory: 3Gi
+      securityContext:
+        privileged: true
+    nodeSelector:
+      kubernetes.io/arch: amd64
+      prod: prow
 postsubmits:
   istio/test-infra:
   - branches:

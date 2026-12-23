@@ -19,7 +19,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: deck-private
-        image: us-docker.pkg.dev/k8s-infra-prow/images/deck:v20260526-71428b9c2
+        image: us-docker.pkg.dev/k8s-infra-prow/images/deck:v20261028-c06373a3e
         ports:
         - name: http
           containerPort: 8080
@@ -82,7 +82,7 @@ spec:
           periodSeconds: 3
           timeoutSeconds: 600
       - name: oauth2-proxy
-        image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.2
+        image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6
         ports:
         - containerPort: 4180
           protocol: TCP

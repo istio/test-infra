@@ -52,3 +52,35 @@ jobs:
     env:
     - name: AUTOMATOR_ORG
       value: istio
+
+  - name: bump-oauth2-proxy-image
+    types: [periodic]
+    cron: "10 15 * * *"
+    cluster: test-infra-trusted
+    command:
+    - entrypoint
+    - ./tools/automator/automator.sh
+    - --org=$AUTOMATOR_ORG
+    - --repo=test-infra
+    - --branch=master
+    - "--title=Automator: bump oauth2-proxy image"
+    - --modifier=bump-oauth2-proxy-image
+    - --token-env
+    - --script-path=../test-infra/tools/automator/scripts/update-images.sh
+    - --
+    - --source-url=https://api.github.com/repos/oauth2-proxy/oauth2-proxy/releases/latest
+    - --paths=prow/aws/cluster/deck_private_deployment.yaml
+    - --image=quay[.]io/oauth2-proxy/oauth2-proxy
+    - --tag=v[0-9]+[.][0-9]+[.][0-9]+
+    - --var=tag_name
+    excluded_requirements: [cache]
+    node_selector:
+      prod: prow
+    env:
+    - name: AUTOMATOR_ORG
+      value: istio
+    - name: GH_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: github-istio-testing-pusher
+          key: oauth
