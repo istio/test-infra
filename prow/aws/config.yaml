@@ -497,7 +497,7 @@ branch-protection:
             v0-c++:
               protect: true
         sail-operator:
-          # The AWS branchprotector only manages main and release-1.31.
+          # The AWS branchprotector only manages main, release-1.31, and release-1.32.
           required_status_checks:
             contexts:
             - EasyCLA
@@ -524,6 +524,8 @@ branch-protection:
             release-1.30:
               unmanaged: true
             release-1.31:
+              protect: true
+            release-1.32:
               protect: true
         wasm-extensions:
           required_pull_request_reviews:
@@ -603,6 +605,7 @@ tide:
     includedBranches: &sail_aws_tide_branches
     - main
     - release-1.31
+    - release-1.32
     missingLabels: *istio_tide_missing_labels
     reviewApprovedRequired: true
   - repos:
