@@ -11,6 +11,10 @@ variable "zone_id" {
 }
 
 locals {
+  # Where https://slack.istio.io/ redirects to. The link expires after 2000 uses,
+  # so a Slack admin must set "no expiry" in "Edit link settings".
+  slack_invite_url = "https://join.slack.com/t/istio/shared_invite/zt-3ydliqy1e-GbOz5FuwQNEUvwU3EzEh7w"
+
   istio_registry_mappings = {
     release = "gcr.io/istio-release"
     testing = "ghcr.io/istio/testing"

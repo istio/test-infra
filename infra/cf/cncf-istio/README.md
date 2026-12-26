@@ -17,6 +17,8 @@ wrangler build
 
 Then, configure credentials. See the [Terraform docs](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs#schema).
 
+To change where https://slack.istio.io redirects, edit `slack_invite_url` in `main.tf`.
+
 Finally, you can apply the terraform in this directory, which will upload the worker to Cloudflare and set up the DNS records.
 
 ```bash

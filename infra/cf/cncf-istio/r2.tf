@@ -77,11 +77,11 @@ locals {
 resource "cloudflare_ruleset" "blob_redirect" {
   zone_id     = var.zone_id
   name        = "blob-redirect"
-  description = "Redirect blob.istio.io/<bucket>/path to <bucket>.r2.istio.io/path"
+  description = "Redirect blob.istio.io/<bucket>/path to <bucket>.r2.istio.io/path, and slack.istio.io to the Slack invite link"
   kind        = "zone"
   phase       = "http_request_dynamic_redirect"
 
-  rules = [for bucket in local.r2_public_buckets : {
+  rules = concat([for bucket in local.r2_public_buckets : {
     ref         = "blob_redirect_${bucket}"
     description = "Redirect blob.istio.io/${bucket}/* to ${bucket}.r2.istio.io/${1}"
     expression  = "(http.host eq \"blob.istio.io\" and starts_with(http.request.uri.path, \"/${bucket}/\"))"
@@ -95,5 +95,19 @@ resource "cloudflare_ruleset" "blob_redirect" {
         preserve_query_string = true
       }
     }
-  }]
+    }], [{
+    ref         = "slack_invite"
+    description = "Redirect slack.istio.io to the Slack invite link"
+    expression  = "(http.host eq \"slack.istio.io\")"
+    action      = "redirect"
+    action_parameters = {
+      from_value = {
+        status_code = 302
+        target_url = {
+          value = local.slack_invite_url
+        }
+        preserve_query_string = false
+      }
+    }
+  }])
 }
