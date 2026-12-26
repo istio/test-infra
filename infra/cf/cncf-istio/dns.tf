@@ -81,7 +81,6 @@ resource "cloudflare_dns_record" "cname_records" {
     "preliminary"   = "preliminary-istio.netlify.com"
     "s1._domainkey" = "s1.domainkey.u17991541.wl042.sendgrid.net"
     "s2._domainkey" = "s2.domainkey.u17991541.wl042.sendgrid.net"
-    "slack"         = "ghs.googlehosted.com"
     "www"           = "istio.io"
   }
 
@@ -96,6 +95,16 @@ resource "cloudflare_dns_record" "cname_records" {
 resource "cloudflare_dns_record" "blob" {
   zone_id = var.zone_id
   name    = "blob"
+  type    = "AAAA"
+  content = "100::"
+  proxied = true
+  ttl     = 1
+}
+
+// Dummy AAAA record to enable Cloudflare proxy for slack.istio.io, which is required to trigger the redirect rule to the Slack invite URL.
+resource "cloudflare_dns_record" "slack" {
+  zone_id = var.zone_id
+  name    = "slack"
   type    = "AAAA"
   content = "100::"
   proxied = true
