@@ -12,7 +12,7 @@ variable "zone_id" {
 
 locals {
   # Where slack.istio.io redirects to. By default, invite links expires after 400 uses or 30 days,
-  # but a Slack admin can set "no expiry" in "Edit link settings" when creating an link.
+  # but a Slack admin can set "no expiry" in "Edit link settings" when creating a link.
   slack_invite_url = "https://join.slack.com/t/istio/shared_invite/zt-3ydliqy1e-GbOz5FuwQNEUvwU3EzEh7w"
 
   istio_registry_mappings = {
