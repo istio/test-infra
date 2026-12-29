@@ -35,6 +35,8 @@ postsubmits:
               name: master-release-deps
         - name: ISTIO_ENVOY_BASE_URL
           value: s3://istio-build-private/proxy
+        - name: ISTIO_ZTUNNEL_BASE_URL
+          value: s3://istio-build-private/ztunnel
         - name: GCP_SECRETS
           value: '[{"secret":"cf_r2_istio-prerelease-private_credentials","project":"istio-testing","env":"CF_PRERELEASE_CREDENTIALS"},{"secret":"cf_r2_istio-build-private_credentials","project":"istio-testing","env":"CF_CREDENTIALS"},{"secret":"prerelease_ghcr_istio","project":"istio-prow-build","file":"/var/run/ci/docker/config.json"}]'
         image: 678412441677.dkr.ecr.us-west-2.amazonaws.com/ghcr/istio/testing/build-tools:master-1820200b50aaff6ab332d97517fc2c2e27d7ab48

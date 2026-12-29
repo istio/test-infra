@@ -1,0 +1,23 @@
+org: istio
+repo: ztunnel
+support_release_branching: true
+
+defaults:
+  branches: [master]
+  repo-allowlist: [ztunnel]
+
+transforms:
+
+# istio/ztunnel master test job(s) - presubmit(s)
+- job-type: [presubmit]
+  job-allowlist: [test_ztunnel]
+
+# istio/ztunnel master build job(s) - postsubmit(s)
+# release.sh uploads to ${DEST/gs:\/\//s3:\/\/}, so this lands in s3://istio-build-private/ztunnel.
+- env:
+    DEST: gs://istio-build-private/ztunnel
+  job-type: [postsubmit]
+  job-allowlist: ["^release_ztunnel", "^release-arm64_ztunnel"]
+  requirements: [cf-r2-istio-build-private-auth]
+  selector:
+    testing: test-pool

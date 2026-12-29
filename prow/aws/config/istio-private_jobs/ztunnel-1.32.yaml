@@ -1,0 +1,23 @@
+defaults:
+  branches:
+  - release-1.32
+  repo-allowlist:
+  - ztunnel
+org: istio
+repo: ztunnel
+transforms:
+- job-allowlist:
+  - test_ztunnel_release-1.32
+  job-type:
+  - presubmit
+- env:
+    DEST: gs://istio-build-private/ztunnel
+  job-allowlist:
+  - ^release_ztunnel_release-1.32
+  - ^release-arm64_ztunnel_release-1.32
+  job-type:
+  - postsubmit
+  requirements:
+  - cf-r2-istio-build-private-auth
+  selector:
+    testing: test-pool
