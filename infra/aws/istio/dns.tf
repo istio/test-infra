@@ -125,28 +125,34 @@ resource "cloudflare_dns_record" "a_records" {
   content = each.value
 }
 
+locals {
+  aws_prow_validation     = one(aws_acm_certificate.aws_prow_istio_io.domain_validation_options)
+  prow_private_validation = one(aws_acm_certificate.prow_private_istio_io.domain_validation_options)
+  gcsweb_validation       = one(aws_acm_certificate.gcsweb_istio_io.domain_validation_options)
+}
+
 resource "cloudflare_dns_record" "aws_prow_acm_validation" {
   zone_id = var.zone_id
-  name    = trimsuffix(data.terraform_remote_state.aws_istio.outputs.aws_prow_istio_io_certificate_validation["aws.prow.istio.io"].name, ".")
-  type    = data.terraform_remote_state.aws_istio.outputs.aws_prow_istio_io_certificate_validation["aws.prow.istio.io"].type
+  name    = trimsuffix(local.aws_prow_validation.resource_record_name, ".")
+  type    = local.aws_prow_validation.resource_record_type
   ttl     = 300
-  content = trimsuffix(data.terraform_remote_state.aws_istio.outputs.aws_prow_istio_io_certificate_validation["aws.prow.istio.io"].value, ".")
+  content = trimsuffix(local.aws_prow_validation.resource_record_value, ".")
 }
 
 resource "cloudflare_dns_record" "prow_private_acm_validation" {
   zone_id = var.zone_id
-  name    = trimsuffix(data.terraform_remote_state.aws_istio.outputs.prow_private_istio_io_certificate_validation["prow-private.istio.io"].name, ".")
-  type    = data.terraform_remote_state.aws_istio.outputs.prow_private_istio_io_certificate_validation["prow-private.istio.io"].type
+  name    = trimsuffix(local.prow_private_validation.resource_record_name, ".")
+  type    = local.prow_private_validation.resource_record_type
   ttl     = 300
-  content = trimsuffix(data.terraform_remote_state.aws_istio.outputs.prow_private_istio_io_certificate_validation["prow-private.istio.io"].value, ".")
+  content = trimsuffix(local.prow_private_validation.resource_record_value, ".")
 }
 
 resource "cloudflare_dns_record" "gcsweb_acm_validation" {
   zone_id = var.zone_id
-  name    = trimsuffix(data.terraform_remote_state.aws_istio.outputs.gcsweb_istio_io_certificate_validation["gcsweb.istio.io"].name, ".")
-  type    = data.terraform_remote_state.aws_istio.outputs.gcsweb_istio_io_certificate_validation["gcsweb.istio.io"].type
+  name    = trimsuffix(local.gcsweb_validation.resource_record_name, ".")
+  type    = local.gcsweb_validation.resource_record_type
   ttl     = 300
-  content = trimsuffix(data.terraform_remote_state.aws_istio.outputs.gcsweb_istio_io_certificate_validation["gcsweb.istio.io"].value, ".")
+  content = trimsuffix(local.gcsweb_validation.resource_record_value, ".")
 }
 
 # TODO: Remove after the private Prow DNS migration has been applied.
@@ -162,18 +168,7 @@ resource "cloudflare_dns_record" "prow_private" {
   content = "k8s-default-tlsing-211de21a28-1671250631.us-west-2.elb.amazonaws.com"
   ttl     = 300
 
-  lifecycle {
-    precondition {
-      condition     = try(data.terraform_remote_state.aws_istio.outputs.prow_private_istio_io_validated_certificate_arn != "", false)
-      error_message = "Validate the private Prow ACM certificate before switching DNS."
-    }
-  }
-}
-
-# TODO: Remove after the gcsweb DNS migration has been applied.
-moved {
-  from = cloudflare_dns_record.a_records["gcsweb"]
-  to   = cloudflare_dns_record.gcsweb
+  depends_on = [aws_acm_certificate_validation.prow_private_istio_io]
 }
 
 resource "cloudflare_dns_record" "gcsweb" {
@@ -183,10 +178,5 @@ resource "cloudflare_dns_record" "gcsweb" {
   content = "k8s-gcs-gcswebin-3ce05e30c2-2030569742.us-west-2.elb.amazonaws.com"
   ttl     = 300
 
-  lifecycle {
-    precondition {
-      condition     = try(data.terraform_remote_state.aws_istio.outputs.gcsweb_istio_io_validated_certificate_arn != "", false)
-      error_message = "Validate the gcsweb ACM certificate before switching DNS."
-    }
-  }
+  depends_on = [aws_acm_certificate_validation.gcsweb_istio_io]
 }

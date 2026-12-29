@@ -65,7 +65,9 @@ Once it is approved and merge, `terraform apply` can be run.
 
 ### Structure
 
-Each project has its own folder, grouped by provider type.
+The AWS and CNCF Istio Cloudflare resources share the
+[`aws/istio`](aws/istio) root so Terraform can order changes across both providers.
+Other projects can have their own folders, grouped by provider type.
 
 For example:
 
@@ -75,8 +77,6 @@ gcp
 └── project-1
 aws
 └── project-0
-cf
-└── project-3
 ```
 
 ## GCS Buckets

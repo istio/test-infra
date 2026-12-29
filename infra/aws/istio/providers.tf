@@ -6,6 +6,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~> 5.18.0"
+    }
     helm = {
       source  = "hashicorp/helm"
       version = "~> 2.17"
@@ -20,6 +24,8 @@ terraform {
     use_lockfile = true
   }
 }
+
+provider "cloudflare" {}
 
 provider "aws" {
   region = local.region
