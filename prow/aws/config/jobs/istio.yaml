@@ -521,11 +521,11 @@ jobs:
   # Try to create the Mac binaries. Ocassionally a change breaks the ability to build on MacOS.
   - name: macbuildcheck
     types: [presubmit]
-    command: [make, -e, "TARGET_OS=darwin", build]
+    command: [entrypoint, make, -e, "TARGET_OS=darwin", build]
 
   - name: windowsbuildcheck
     types: [presubmit]
-    command: [make, -e, "TARGET_OS=windows", build-cni] # TODO: build more once we've refactored
+    command: [entrypoint, make, -e, "TARGET_OS=windows", build-cni] # TODO: build more once we've refactored
 
   - name: update-go-control-plane
     types: [periodic]

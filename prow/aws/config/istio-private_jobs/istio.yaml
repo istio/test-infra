@@ -17,6 +17,7 @@ transforms:
   labels:
     preset-enable-netrc: "true"
     preset-override-envoy-r2: "true"
+    preset-override-ztunnel-r2: "true"
     preset-override-deps: master-istio
   requirements: [cf-r2-istio-build-private-auth, prerelease-ghcr]
   job-type: [postsubmit]
@@ -30,13 +31,14 @@ transforms:
     preset-enable-netrc: "true"
     preset-override-deps: master-istio
   job-type: [presubmit, postsubmit]
-  job-allowlist: [lint_istio, gencheck_istio, govulncheck_istio, bookinfo-build_istio, macbuildcheck_istio, windowsbuildcheck_istio]
+  job-allowlist: [lint_istio, gencheck_istio, govulncheck_istio, bookinfo-build_istio]
 
 # istio/istio master test jobs(s) that bring up istio / download envoy - presubmit(s) and postsubmit(s)
 - labels:
     preset-enable-netrc: "true"
     preset-override-envoy-r2: "true"
+    preset-override-ztunnel-r2: "true"
     preset-override-deps: master-istio
   requirements: [cf-r2-istio-build-private-auth]
   job-type: [presubmit, postsubmit]
-  job-denylist: [benchmark-report_istio_postsubmit, release_istio_postsubmit, release-notes_istio, build-base-images_istio, lint_istio, gencheck_istio, govulncheck_istio, bookinfo-build_istio, macbuildcheck_istio, windowsbuildcheck_istio]
+  job-denylist: [benchmark-report_istio_postsubmit, release_istio_postsubmit, release-notes_istio, build-base-images_istio, lint_istio, gencheck_istio, govulncheck_istio, bookinfo-build_istio]
